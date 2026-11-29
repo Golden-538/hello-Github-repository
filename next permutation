@@ -1,0 +1,38 @@
+
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void nextPermutation(int* nums, int numsSize) {
+
+    int i = numsSize - 2;
+
+    // Step 1: Find the first decreasing element
+    while (i >= 0 && nums[i] >= nums[i + 1]) {
+        i--;
+    }
+
+    // Step 2: Find the next greater element
+    if (i >= 0) {
+
+        int j = numsSize - 1;
+
+        while (nums[j] <= nums[i]) {
+            j--;
+        }
+
+        swap(&nums[i], &nums[j]);
+    }
+
+    // Step 3: Reverse the remaining elements
+    int left = i + 1;
+    int right = numsSize - 1;
+
+    while (left < right) {
+        swap(&nums[left], &nums[right]);
+        left++;
+        right--;
+    }
+}
